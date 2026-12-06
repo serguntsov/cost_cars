@@ -134,7 +134,7 @@ def show_prediction():
                 st.error(str(error))
             else:
                 st.success(f"Готово. Автомобилей: {len(result)}.")
-                st.dataframe(result, use_container_width=True)
+                st.dataframe(result, width="stretch")
                 st.download_button(
                     "Скачать прогнозы CSV",
                     data=result.to_csv(index=False).encode("utf-8-sig"),
@@ -200,7 +200,7 @@ def show_model():
     with st.expander("Посмотреть все коэффициенты"):
         st.dataframe(
             weights.rename("Коэффициент").sort_values(key=abs, ascending=False),
-            use_container_width=True,
+            width="stretch",
         )
     st.write(
         "На тестовой выборке Ridge получила R² = 0,7826. У 30,8% автомобилей "
